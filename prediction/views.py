@@ -1,9 +1,12 @@
 
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LoginView
 
+from .forms import ProfileDetailsForm, AvatarForm
+from .models import Profile
 from .ml_model import predict_loan_uptake
 from .loan_eligibility_model import predict_loan_eligibility
 from .default_risk_model.default_risk_inference import predict_default_risk
@@ -13,6 +16,50 @@ from .default_risk_model.default_risk_inference import predict_default_risk
 @login_required
 def home(request):
     return render(request, 'home.html')
+
+
+# Profile - view and edit account info and profile picture
+@login_required
+def profile(request):
+
+    user_profile, _ = Profile.objects.get_or_create(user=request.user)
+    details_form = ProfileDetailsForm(instance=request.user)
+    avatar_form = AvatarForm()
+
+    if request.method == 'POST':
+
+        action = request.POST.get('action')
+
+        if action == 'details':
+            details_form = ProfileDetailsForm(request.POST, instance=request.user)
+            if details_form.is_valid():
+                details_form.save()
+                messages.success(request, 'Your details were updated.')
+                return redirect('profile')
+
+        elif action == 'avatar':
+            avatar_form = AvatarForm(request.POST, request.FILES)
+            if avatar_form.is_valid():
+                if user_profile.avatar:
+                    user_profile.avatar.delete(save=False)
+                user_profile.avatar = avatar_form.cleaned_data['avatar']
+                user_profile.save()
+                messages.success(request, 'Your profile picture was updated.')
+                return redirect('profile')
+
+        elif action == 'remove_avatar':
+            if user_profile.avatar:
+                user_profile.avatar.delete(save=False)
+                user_profile.avatar = None
+                user_profile.save()
+                messages.success(request, 'Your profile picture was removed.')
+            return redirect('profile')
+
+    return render(request, 'profile.html', {
+        'user_profile': user_profile,
+        'details_form': details_form,
+        'avatar_form': avatar_form,
+    })
 
 
 # Login

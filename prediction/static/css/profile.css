@@ -1,0 +1,337 @@
+/* Profile and password pages. Loaded after home.css, which provides the app shell. */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.panel-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.panel-sub {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alert-success {
+    color: #166534;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+/* ---------- Profile header ---------- */
+.profile-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: #e0e7ff;
+    color: #3730a3;
+    font-size: 36px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-info {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.hero-name {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.hero-meta {
+    font-size: 14px;
+    color: #64748b;
+    word-break: break-word;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.avatar-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-input {
+    font-family: inherit;
+    font-size: 13px;
+    color: #475569;
+    max-width: 260px;
+}
+
+.file-input::file-selector-button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.file-input::file-selector-button:hover {
+    background-color: #f8fafc;
+}
+
+.hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-sm {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: #2563eb;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    color: #334155;
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.btn-ghost-danger {
+    color: #b91c1c;
+    background-color: transparent;
+}
+
+.btn-ghost-danger:hover {
+    background-color: #fef2f2;
+}
+
+/* ---------- Forms ---------- */
+.details-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.field input {
+    font-family: inherit;
+    font-size: 14px;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-height: 42px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.field-help {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.field-help ul {
+    padding-left: 18px;
+}
+
+.field-error {
+    font-size: 13px;
+    color: #b91c1c;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+/* ---------- Credentials list ---------- */
+.info-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-row:first-child {
+    padding-top: 0;
+}
+
+.info-row dt {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.info-row dd {
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.password-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.masked {
+    letter-spacing: 0.1em;
+    color: #475569;
+}
+
+/* ---------- Narrow single-panel pages (password change) ---------- */
+.narrow {
+    max-width: 520px;
+}
+
+.back-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d4ed8;
+    margin-bottom: 6px;
+}
+
+.back-link:hover {
+    color: #1e3a8a;
+}
+
+.breadcrumb a:hover {
+    color: #0f172a;
+}

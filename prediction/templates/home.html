@@ -5,100 +5,204 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loan Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
 </head>
 <body>
 
-    <!-- Checkbox controls the drawer (no JavaScript needed) -->
+    <!-- Checkbox controls the drawer on small screens (no JavaScript needed) -->
     <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
-    <!-- Top bar -->
-   <header class="topbar">
-    <label for="menu-toggle" class="hamburger" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </label>
-
-    <h1 class="app-title">Loan Prediction</h1>
-
-    <form method="post" action="{% url 'logout' %}" class="logout-form">
-        {% csrf_token %}
-        <button type="submit" class="logout-btn">Logout</button>
-    </form>
-</header>
 
     <!-- Click outside the drawer to close it -->
     <label for="menu-toggle" class="overlay"></label>
 
-    <!-- Side drawer -->
-    <nav class="drawer">
-        <div class="drawer-header">
-            <span>Menu</span>
-            <label for="menu-toggle" class="close-btn" aria-label="Close menu">&times;</label>
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Loan Prediction</span>
+                    <span class="brand-sub">Risk intelligence</span>
+                </div>
+                <label for="menu-toggle" class="close-btn" aria-label="Close menu">&times;</label>
+            </div>
+
+            <nav class="side-nav" aria-label="Main">
+                <div class="nav-group">
+                    <span class="nav-label">Workspace</span>
+                    <a class="nav-link active" href="{% url 'home' %}" aria-current="page">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                        Overview
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Predictions</span>
+                    <a class="nav-link" href="{% url 'loan_eligibility' %}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                        Loan eligibility
+                    </a>
+                    <a class="nav-link" href="{% url 'default_risk_prediction' %}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+                        Default risk
+                    </a>
+                    <a class="nav-link" href="{% url 'loan_prediction' %}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"></path><path d="M17 6h6v6"></path></svg>
+                        Future loan uptake
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-label">Account</span>
+                    <a class="nav-link" href="{% url 'profile' %}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0116 0"></path></svg>
+                        Profile
+                    </a>
+                    <a class="nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+                        Troubleshooting
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main column -->
+        <div class="main">
+
+            <!-- Top bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <label for="menu-toggle" class="hamburger" aria-label="Open menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </label>
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <span>Workspace</span>
+                        <span aria-hidden="true">/</span>
+                        <span class="current">Overview</span>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user">
+                        {% if request.user.profile.avatar %}
+                            <img class="avatar" src="{{ request.user.profile.avatar.url }}" alt="" style="object-fit: cover;">
+                        {% else %}
+                            <div class="avatar" aria-hidden="true">{{ request.user.username|first|upper }}</div>
+                        {% endif %}
+                        <span class="username">{{ request.user.username }}</span>
+                    </div>
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+                            Log out
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <!-- Main content -->
+            <main class="content">
+                <div class="page-header">
+                    <h1 class="page-heading">Prediction models</h1>
+                    <p class="page-sub">Select a model to run a prediction for an applicant.</p>
+                </div>
+
+                <div class="cards">
+
+                    <!-- Loan Eligibility -->
+                    <article class="card">
+                        <div class="card-top">
+                            <div class="card-icon icon-blue">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+                            </div>
+                            <span class="model-tag">KD Student</span>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Loan eligibility</h2>
+                            <p class="question">Is the person eligible for a loan?</p>
+                        </div>
+                        <div class="outcomes">
+                            <span class="outcomes-label">Possible outcomes</span>
+                            <div class="pills">
+                                <span class="pill pill-green">Yes</span>
+                                <span class="pill pill-neutral">No</span>
+                            </div>
+                        </div>
+                        <form action="{% url 'loan_eligibility' %}" method="get">
+                            <button type="submit" class="run-btn">
+                                Run prediction
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                            </button>
+                        </form>
+                    </article>
+
+                    <!-- Default Risk -->
+                    <article class="card">
+                        <div class="card-top">
+                            <div class="card-icon icon-red">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+                            </div>
+                            <span class="model-tag">LightGBM</span>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Default risk</h2>
+                            <p class="question">Will the person become a defaulter?</p>
+                        </div>
+                        <div class="outcomes">
+                            <span class="outcomes-label">Possible outcomes</span>
+                            <div class="pills">
+                                <span class="pill pill-green">Low</span>
+                                <span class="pill pill-amber">Medium</span>
+                                <span class="pill pill-red">High risk</span>
+                            </div>
+                        </div>
+                        <form action="{% url 'default_risk_prediction' %}" method="get">
+                            <button type="submit" class="run-btn">
+                                Run prediction
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                            </button>
+                        </form>
+                    </article>
+
+                    <!-- Future Loan Uptake -->
+                    <article class="card">
+                        <div class="card-top">
+                            <div class="card-icon icon-green">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"></path><path d="M17 6h6v6"></path></svg>
+                            </div>
+                            <span class="model-tag">Dense + Sigmoid</span>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Future loan uptake</h2>
+                            <p class="question">Will the person take a loan in the future?</p>
+                        </div>
+                        <div class="outcomes">
+                            <span class="outcomes-label">Possible outcomes</span>
+                            <div class="pills">
+                                <span class="pill pill-green">Yes</span>
+                                <span class="pill pill-neutral">No</span>
+                            </div>
+                        </div>
+                        <form action="{% url 'loan_prediction' %}" method="get">
+                            <button type="submit" class="run-btn">
+                                Run prediction
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                            </button>
+                        </form>
+                    </article>
+
+                </div>
+            </main>
         </div>
-        <ul>
-            <li><a>Profile</a></li>
-            <li><a>Troubleshooting</a></li>
-        </ul>
-    </nav>
-
-    <!-- Main content -->
-    <main class="content">
-        <h2 class="page-heading">Choose a prediction</h2>
-
-        
-<div class="cards">
-
-    <!-- Loan Eligibility -->
-    <div class="card card-blue">
-        <h3>Loan Eligibility Head</h3>
-        <p class="model-type">Knowledge Distillation Student</p>
-
-        <div class="question-box">
-            <p class="question">Is the person eligible for a loan?</p>
-            <p class="answer">Yes / No</p>
-        </div>
-
-        <form action="{% url 'loan_eligibility' %}" method="get">
-            <button type="submit">Predict</button>
-        </form>
     </div>
-
-    <!-- Default Risk -->
-    <!-- Default Risk -->
-<div class="card card-red">
-    <h3>Default Risk Head</h3>
-    <p class="model-type">LightGBM</p>
-
-    <div class="question-box">
-        <p class="question">Will the person become a defaulter?</p>
-        <p class="answer">Low / Medium / High Risk</p>
-    </div>
-
-    <form action="{% url 'default_risk_prediction' %}" method="get">
-        <button type="submit">Predict</button>
-    </form>
-</div>
-
-    <!-- Future Loan Uptake -->
-    <div class="card card-green">
-        <h3>Future Loan Uptake Head</h3>
-        <p class="model-type">Dense + Sigmoid</p>
-
-        <div class="question-box">
-            <p class="question">Will the person take a loan in the future?</p>
-            <p class="answer">Yes / No</p>
-        </div>
-
-        <form action="{% url 'loan_prediction' %}" method="get">
-            <button type="submit">Predict</button>
-        </form>
-    </div>
-
-</div>
-
-    </main>
 
 </body>
 </html>
